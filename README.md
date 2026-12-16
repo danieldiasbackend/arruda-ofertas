@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Formatador de ofertas para WhatsApp
 
 Aplicação local em Python para transformar um link de anúncio do Mercado Livre em uma mensagem de oferta editável e pronta para copiar no WhatsApp. Ela cria uma frase de efeito relacionada ao produto sem exigir uma chave de API.
@@ -23,3 +24,7 @@ Links curtos do Mercado Livre são resolvidos automaticamente. Se o link abrir u
 ```powershell
 python -m unittest
 ```
+=======
+# arruda-ofertas
+Aplicação para buscar ofertas do Mercado Livre e gerar mensagens de divulgação como afiliado.
+>>>>>>> f18c2fe70201bd6cfc05f0437c904f0fe08c21a7
