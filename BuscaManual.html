@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a30">
+  <title>Ofertas ML — mensagem pronta para WhatsApp</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101a30;
+      color: #f5f7fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 48px 20px;
+      background: radial-gradient(ellipse at 50% 0, #263d6a 0, #101a30 56%);
+    }
+    main { width: min(100%, 680px); margin: 0 auto; }
+    .brand { color: #9db8ff; font-size: .82rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 10px 0; font-size: clamp(2rem, 7vw, 3.2rem); letter-spacing: -.045em; }
+    .intro { margin: 0 0 30px; color: #bac4d8; line-height: 1.6; }
+    .panel {
+      padding: clamp(20px, 5vw, 32px);
+      border: 1px solid #ffffff1a;
+      border-radius: 22px;
+      background: #18243bd9;
+      box-shadow: 0 24px 70px #0003;
+    }
+    label { display: block; margin-bottom: 9px; font-size: .92rem; font-weight: 650; }
+    .input-row { display: flex; gap: 10px; }
+    input, textarea {
+      width: 100%;
+      border: 1px solid #ffffff24;
+      border-radius: 12px;
+      outline: none;
+      background: #0e1728;
+      color: #f5f7fb;
+      font: inherit;
+    }
+    input { min-width: 0; padding: 14px 15px; }
+    input:focus, textarea:focus { border-color: #83a4ff; box-shadow: 0 0 0 3px #83a4ff24; }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 18px;
+      background: #91adff;
+      color: #101a30;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .status { min-height: 24px; margin: 12px 0 0; color: #bac4d8; font-size: .9rem; }
+    .status.error { color: #ff9a9a; }
+    .result { display: none; margin-top: 26px; }
+    .product { display: flex; align-items: center; gap: 15px; margin-bottom: 18px; }
+    .product img { width: 72px; height: 72px; border-radius: 12px; object-fit: contain; background: white; }
+    .product img[hidden] { display: none; }
+    .product h2 { margin: 0; font-size: 1rem; line-height: 1.4; }
+    textarea { min-height: 220px; resize: vertical; padding: 15px; line-height: 1.55; }
+    .copy-row { display: flex; justify-content: flex-end; margin-top: 12px; }
+    .hint { margin: 22px 0 0; color: #94a1ba; font-size: .82rem; line-height: 1.5; }
+    @media (max-width: 520px) {
+      body { padding: 32px 16px; }
+      .input-row { flex-direction: column; }
+      button { width: 100%; }
+      .copy-row button { width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">Seu canal de ofertas</div>
+    <h1>Oferta pronta.<br>É só compartilhar.</h1>
+    <p class="intro">Cole o link de um anúncio do Mercado Livre e gere uma mensagem pronta para o seu grupo de WhatsApp.</p>
+    <section class="panel" aria-label="Gerador de oferta">
+      <form id="offer-form">
+        <label for="product-url">Link do produto no Mercado Livre</label>
+        <div class="input-row">
+          <input id="product-url" name="url" type="url" placeholder="https://www.mercadolivre.com.br/..." required>
+          <button id="generate" type="submit">Gerar oferta</button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div id="result" class="result">
+        <div class="product">
+          <img id="thumbnail" alt="" hidden>
+          <h2 id="product-title"></h2>
+        </div>
+        <label for="offer-text">Mensagem para o WhatsApp (você pode editar)</label>
+        <textarea id="offer-text" spellcheck="false"></textarea>
+        <div class="copy-row"><button id="copy" type="button">Copiar mensagem</button></div>
+      </div>
+    </section>
+    <p class="hint">Os dados do anúncio são consultados no Mercado Livre. Confira preço, disponibilidade e condições antes de publicar.</p>
+  </main>
+  <script>
+    const form = document.querySelector("#offer-form");
+    const button = document.querySelector("#generate");
+    const status = document.querySelector("#status");
+    const result = document.querySelector("#result");
+    const text = document.querySelector("#offer-text");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      result.style.display = "none";
+      status.className = "status";
+      status.textContent = "Buscando os dados do anúncio…";
+      button.disabled = true;
+      try {
+        const url = new URLSearchParams({ url: document.querySelector("#product-url").value });
+        const response = await fetch(`/api/offer?${url}`);
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.toLowerCase().includes("application/json")) {
+          throw new Error(
+            "A API respondeu com uma página HTML, não com os dados da oferta. Inicie com `python server.py` e abra http://127.0.0.1:8000 (não abra o index.html pelo Live Server)."
+          );
+        }
+        let data;
+        try {
+          data = await response.json();
+        } catch {
+          throw new Error("A API retornou uma resposta inválida. Reinicie o servidor com `python server.py`.");
+        }
+        if (!response.ok) throw new Error(data.error || "Não foi possível gerar a oferta.");
+        if (!data.title || !data.text) throw new Error("A API não retornou os dados esperados. Reinicie o servidor com `python server.py`.");
+        document.querySelector("#product-title").textContent = data.title;
+        const image = document.querySelector("#thumbnail");
+        image.hidden = !data.thumbnail;
+        if (data.thumbnail) image.src = data.thumbnail;
+        text.value = data.text;
+        result.style.display = "block";
+        status.textContent = "";
+      } catch (error) {
+        status.className = "status error";
+        status.textContent = error.message || "Erro ao buscar o anúncio. Tente novamente.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    document.querySelector("#copy").addEventListener("click", async () => {
+      const copyButton = document.querySelector("#copy");
+      try {
+        await navigator.clipboard.writeText(text.value);
+        copyButton.textContent = "Copiado!";
+      } catch {
+        try {
+          text.focus();
+          text.select();
+          if (!document.execCommand("copy")) throw new Error("Falha ao copiar");
+          copyButton.textContent = "Copiado!";
+        } catch {
+          status.className = "status error";
+          status.textContent = "Não consegui copiar automaticamente. Selecione e copie o texto da mensagem.";
+          return;
+        }
+      }
+      window.setTimeout(() => { copyButton.textContent = "Copiar mensagem"; }, 1800);
+    });
+  </script>
+</body>
+</html>
