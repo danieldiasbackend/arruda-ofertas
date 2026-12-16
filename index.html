@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arruda Ofertas</title>
+  <meta name="description" content="Aplicação para buscar ofertas do Mercado Livre e gerar mensagens de divulgação como afiliado.">
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 { margin: 0 0 8px; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.9; }
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 { margin-top: 0; font-size: 1.3rem; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .tag.soon { background: #fef3c7; color: #92400e; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0 20px 32px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Arruda Ofertas</h1>
+    <p>Encontre ofertas do Mercado Livre e gere mensagens prontas para divulgação</p>
+  </header>
+
+  <main>
+
+    <section>
+      <h2>Sobre a aplicação</h2>
+      <p>
+        O Arruda Ofertas é uma ferramenta para quem divulga produtos do Mercado Livre
+        como afiliado. A aplicação reúne ofertas, organiza as informações do produto
+        e monta a mensagem de divulgação, com texto e link, para facilitar a publicação
+        em canais como WhatsApp.
+      </p>
+    </section>
+
+    <section>
+      <h2>Como funciona</h2>
+      <ul>
+        <li>Recebe o link de um produto do Mercado Livre.</li>
+        <li>Consulta os dados do anúncio, como título, preço e condições.</li>
+        <li>Gera uma frase de destaque e monta a mensagem de divulgação.</li>
+        <li>Disponibiliza a mensagem pronta para copiar e publicar.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Recursos</h2>
+      <ul>
+        <li>
+          Busca de ofertas para divulgação como afiliado
+          <span class="tag">Em desenvolvimento</span>
+        </li>
+        <li>
+          Geração automática de mensagens de divulgação
+          <span class="tag">Disponível</span>
+        </li>
+        <li>
+          Monitoramento de anúncios salvos
+          <span class="tag soon">Planejado</span>
+        </li>
+        <li>
+          Gestão de anúncios da própria conta
+          <span class="tag soon">Planejado</span>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Uso da API do Mercado Livre</h2>
+      <p>
+        A aplicação usa a API pública do Mercado Livre para consultar informações de
+        produtos e promoções, e, quando o usuário autoriza, para acessar dados da própria
+        conta. O acesso é feito por OAuth 2.0, e a autorização pode ser revogada a
+        qualquer momento pelo usuário nas configurações da conta do Mercado Livre.
+      </p>
+      <p>
+        Os dados obtidos são usados apenas para montar as mensagens de divulgação e
+        para as funções descritas acima. Não há compartilhamento de dados com terceiros.
+      </p>
+    </section>
+
+    <section>
+      <h2>Contato</h2>
+      <p>
+        Dúvidas, sugestões ou pedidos de informação:
+        <a href="mailto:danieldiasarruda@gmail.com">[danieldiasarruda@gmail.com]</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    Arruda Ofertas · Aplicação de divulgação de afiliados do Mercado Livre
+  </footer>
+
+</body>
+</html>
